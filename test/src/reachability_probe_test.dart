@@ -52,7 +52,7 @@ void main() {
 
   group('Lightweight reachability & API version probes (#704)', () {
     test(
-      'isPaperlessServerReachable follows 302 redirect from HEAD /api/ to /api/schema/view/ without requesting /api/schema/',
+      'isPaperlessServerReachable treats the 302 from HEAD /api/ as reachable without following it',
       () async {
         final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
         addTearDown(() => server.close(force: true));
@@ -82,7 +82,7 @@ void main() {
         );
 
         expect(status, ReachabilityStatus.reachable);
-        expect(requestedPaths, ['HEAD /api/', 'HEAD /api/schema/view/']);
+        expect(requestedPaths, ['HEAD /api/']);
       },
     );
 
