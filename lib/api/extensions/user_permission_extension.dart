@@ -17,11 +17,12 @@ extension UserPermissionExtension on UiSettingsView {
     if (user.isSuperuser ?? false) {
       return true;
     }
-    final permissions = [
+    final grantedPermissions = permissions ?? const <String>[];
+    final requiredPermissions = [
       for (var action in actions)
-        for (var target in targets) [action, target].join("_"),
+        for (var target in targets) [action.value, target.value].join("_"),
     ];
-    return permissions.every((p) => permissions.contains(p));
+    return requiredPermissions.every(grantedPermissions.contains);
   }
 
   bool get canViewDocuments =>
