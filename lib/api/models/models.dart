@@ -54,6 +54,8 @@ export 'document.dart';
 export 'document_barcode.dart';
 export 'document_version_info.dart';
 export 'duplicate_document_summary.dart';
+export 'document_chat_reference.dart';
+export 'document_chat_response.dart';
 export 'document_list_request.dart';
 export 'document_permissions.dart';
 export 'document_request.dart';

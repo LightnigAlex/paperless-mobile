@@ -103,5 +103,6 @@ String translateError(BuildContext context, ErrorCode code) {
       S.of(context)!.oidcIdentityProviderUnreachable,
     ErrorCode.oidcSessionExpired => S.of(context)!.oidcSessionExpired,
     ErrorCode.oidcAccountNotLinked => S.of(context)!.oidcAccountNotLinked,
+    ErrorCode.documentChatFailed => S.of(context)!.documentChatFailed,
   };
 }

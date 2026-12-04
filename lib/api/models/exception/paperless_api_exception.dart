@@ -100,4 +100,5 @@ enum ErrorCode {
   oidcIdentityProviderUnreachable,
   oidcSessionExpired,
   oidcAccountNotLinked,
+  documentChatFailed,
 }
