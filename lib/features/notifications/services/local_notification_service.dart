@@ -34,6 +34,10 @@ class LocalNotificationService {
         InitializationSettings(
           android: initializationSettingsAndroid,
           iOS: initializationSettingsDarwin,
+          // Only used by desktop builds during development.
+          linux: const LinuxInitializationSettings(
+            defaultActionName: 'Open notification',
+          ),
         );
     await _plugin.initialize(
       initializationSettings,

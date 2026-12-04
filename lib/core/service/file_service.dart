@@ -243,14 +243,12 @@ class FileService {
       );
       _documentsDirectory = await dirs!.first.create(recursive: true);
       return;
-    } else if (Platform.isIOS) {
+    } else {
       final dir = await getApplicationDocumentsDirectory();
       _documentsDirectory = await Directory(
         p.join(dir.path, 'documents'),
       ).create(recursive: true);
       return;
-    } else {
-      throw UnsupportedError("Platform not supported.");
     }
   }
 
@@ -269,14 +267,13 @@ class FileService {
                 ).create(recursive: true),
               );
       return;
-    } else if (Platform.isIOS) {
+    } else {
       _logDirectory = await getApplicationDocumentsDirectory().then(
         (value) =>
             Directory(p.join(value.path, 'logs')).create(recursive: true),
       );
       return;
     }
-    throw UnsupportedError("Platform not supported.");
   }
 
   Future<void> _initDownloadsDirectory() async {
@@ -290,13 +287,11 @@ class FileService {
       }
       _downloadsDirectory = directory;
       return;
-    } else if (Platform.isIOS) {
+    } else {
       final appDir = await getApplicationDocumentsDirectory();
       final dir = Directory('${appDir.path}/downloads');
       _downloadsDirectory = await dir.create(recursive: true);
       return;
-    } else {
-      throw UnsupportedError("Platform not supported.");
     }
   }
 

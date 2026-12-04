@@ -14,18 +14,7 @@ Page<T> accessiblePlatformPage<T>({
   bool maintainState = true,
   String? title,
 }) {
-  if (Platform.isAndroid) {
-    return MaterialPage(
-      child: child,
-      name: name,
-      restorationId: restorationId,
-      arguments: arguments,
-      allowSnapshotting: allowSnapshotting,
-      fullscreenDialog: fullscreenDialog,
-      key: key,
-      maintainState: maintainState,
-    );
-  } else if (Platform.isIOS) {
+  if (Platform.isIOS) {
     return CupertinoPage(
       child: child,
       allowSnapshotting: allowSnapshotting,
@@ -38,5 +27,15 @@ Page<T> accessiblePlatformPage<T>({
       title: title,
     );
   }
-  throw UnsupportedError("The current platform is not supported.");
+  // Android, and desktop builds used during development.
+  return MaterialPage(
+    child: child,
+    name: name,
+    restorationId: restorationId,
+    arguments: arguments,
+    allowSnapshotting: allowSnapshotting,
+    fullscreenDialog: fullscreenDialog,
+    key: key,
+    maintainState: maintainState,
+  );
 }
