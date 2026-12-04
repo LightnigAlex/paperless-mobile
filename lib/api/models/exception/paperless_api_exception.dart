@@ -101,4 +101,5 @@ enum ErrorCode {
   oidcSessionExpired,
   oidcAccountNotLinked,
   documentChatFailed,
+  missingUiSettingsPermission,
 }

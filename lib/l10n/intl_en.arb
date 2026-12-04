@@ -941,6 +941,10 @@
   "@missingPermissions": {
     "description": "Message shown in a snackbar when a user without the reequired permissions performs an action."
   },
+  "missingUiSettingsPermission": "Your account is not allowed to load its settings, so you cannot sign in yet. Ask an administrator of your paperless-ngx server to grant your user the permission \"UISettings → View\", then try again.",
+  "@missingUiSettingsPermission": {
+    "description": "Error shown at login or app start when the server refuses to return the UI settings because the user lacks the UISettings view permission. Keep the permission name as it appears in the paperless-ngx web UI."
+  },
   "modifiedAt": "Modified at",
   "@modifiedAt": {},
   "months": "{count, plural, zero{} one{month} other{months}}",

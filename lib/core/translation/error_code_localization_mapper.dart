@@ -104,5 +104,7 @@ String translateError(BuildContext context, ErrorCode code) {
     ErrorCode.oidcSessionExpired => S.of(context)!.oidcSessionExpired,
     ErrorCode.oidcAccountNotLinked => S.of(context)!.oidcAccountNotLinked,
     ErrorCode.documentChatFailed => S.of(context)!.documentChatFailed,
+    ErrorCode.missingUiSettingsPermission =>
+      S.of(context)!.missingUiSettingsPermission,
   };
 }

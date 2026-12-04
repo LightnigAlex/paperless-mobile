@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
+import 'package:paperless_mobile/core/translation/error_code_localization_mapper.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
 import 'package:paperless_mobile/routing/routes/app_logs_route.dart';
 import 'package:paperless_mobile/theme.dart';
@@ -14,7 +16,11 @@ import 'package:paperless_mobile/theme.dart';
 class SessionLoadErrorPage extends StatefulWidget {
   final VoidCallback onRetry;
 
-  const SessionLoadErrorPage({super.key, required this.onRetry});
+  /// The error that made loading fail, used to show a specific explanation
+  /// (e.g. a missing permission) instead of the generic message.
+  final Object? error;
+
+  const SessionLoadErrorPage({super.key, required this.onRetry, this.error});
 
   @override
   State<SessionLoadErrorPage> createState() => _SessionLoadErrorPageState();
@@ -44,6 +50,13 @@ class _SessionLoadErrorPageState extends State<SessionLoadErrorPage>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final error = widget.error;
+    final isPermissionProblem =
+        error is PaperlessApiException &&
+        error.code == ErrorCode.missingUiSettingsPermission;
+    final message = error is PaperlessApiException
+        ? translateError(context, error.code)
+        : S.of(context)!.couldNotLoadUserProfile;
     return PopScope(
       canPop: false,
       child: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -59,13 +72,15 @@ class _SessionLoadErrorPageState extends State<SessionLoadErrorPage>
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
-                    Icons.cloud_off_outlined,
+                    isPermissionProblem
+                        ? Icons.lock_outline
+                        : Icons.cloud_off_outlined,
                     size: 48,
                     color: theme.colorScheme.error,
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    S.of(context)!.couldNotLoadUserProfile,
+                    message,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyLarge,
                   ),

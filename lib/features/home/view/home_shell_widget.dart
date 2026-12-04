@@ -154,7 +154,10 @@ class HomeShellWidget extends StatelessWidget {
                       text: S.of(context)!.fetchingUserInformation,
                     );
                   } else if (state.isError || state.data == null) {
-                    return SessionLoadErrorPage(onRetry: query.refetch);
+                    return SessionLoadErrorPage(
+                      onRetry: query.refetch,
+                      error: state.error,
+                    );
                   }
                   final sessionData = state.data!;
                   final localUserAccount = LocalUserAccount(

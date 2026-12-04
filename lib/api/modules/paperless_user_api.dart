@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:paperless_mobile/api/models/models.dart';
 import 'package:paperless_mobile/api/extensions/extensions.dart';
@@ -106,6 +108,15 @@ class PaperlessUserApiImpl extends PaperlessUserApi
       }
       return UiSettingsView.fromJson(data);
     } on DioException catch (exception) {
+      // The server only returns the UI settings to users holding the
+      // "UISettings → View" permission, which new non-admin users lack by
+      // default. Report that specifically instead of a generic 403 message.
+      if (exception.response?.statusCode == HttpStatus.forbidden) {
+        throw const PaperlessApiException(
+          ErrorCode.missingUiSettingsPermission,
+          httpStatusCode: HttpStatus.forbidden,
+        );
+      }
       throw exception.unravel(
         orElse: const PaperlessApiException(ErrorCode.uiSettingsLoadFailed),
       );
